@@ -497,6 +497,66 @@ body.touring .trynext{display:none}
 .rstats .stat{padding:10px}
 .rstats .stat b{font-size:30px}
 .rstats .stat span{font-size:12.5px}
+
+/* home screen, simpler */
+.thead{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr)!important;align-items:start!important;gap:20px 40px!important;padding:22px 24px!important}
+@media(max-width:900px){.thead{grid-template-columns:minmax(0,1fr)!important;padding:18px!important}}
+.thl{display:grid;gap:10px;align-content:start}
+.thl h1{font-size:clamp(44px,5vw,62px);line-height:.9}
+.tneed{font-size:17px;color:var(--ink)!important}
+.tdid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 14px;justify-self:start;max-width:100%}
+.tdid b{grid-row:span 2;font-size:34px;line-height:1;color:var(--b)}
+.tdid span{font-size:14px;color:var(--mute)}
+.tdid u{font-size:14px;font-weight:700;color:var(--bd)}
+.tdid:hover{border-color:var(--ink)}
+.tgrid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+@container (max-width:900px){.tgrid3{grid-template-columns:minmax(0,1fr)}}
+.cbig{font-size:14px;color:var(--mute)}
+.cbig b{font-size:34px;color:var(--bad);margin-right:6px;vertical-align:-4px}
+.cmore summary{font-size:14px;font-weight:700;color:var(--bd);padding:6px 0}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px 6px 6px;font-size:14px;font-weight:600;min-height:40px;position:relative}
+.fchip .tk{width:24px;height:24px}
+.fchip:hover{border-color:var(--ink)}
+.fchip.just{border-color:var(--b);background:var(--bt);animation:pop .6s}
+.fchip i{font-style:normal;font-size:11px;font-weight:700;background:var(--b);color:#fff;border-radius:10px;padding:1px 7px}
+@media(min-width:1100px){.main.today{grid-template-columns:minmax(0,1fr)}.main.today .feed{display:none}.main.today .feed.open{display:grid;position:fixed;right:16px;top:16px;bottom:16px;max-height:none;width:400px;z-index:40;box-shadow:0 20px 60px rgba(0,0,0,.3)}.main.today .feed.open .fclose{display:inline-flex}}
+/* time coming back */
+.sv{display:grid;gap:12px;align-content:start}
+.svk{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bd)}
+.svbig{font-size:clamp(30px,3.4vw,44px);line-height:.95;color:var(--ink)}
+.svbig span{color:var(--b);font-size:1.45em;margin-right:4px}
+.svlike{font-size:15px;color:var(--ink);font-weight:600;margin-top:-4px}
+.svbar{display:flex;height:30px;border-radius:8px;overflow:hidden;background:#e9ecef}
+.svbar i{display:block}
+.svkeep{background:repeating-linear-gradient(90deg,#d4dade 0,#d4dade calc(100%/var(--n) - 1px),#bfc7cd calc(100%/var(--n) - 1px),#bfc7cd calc(100%/var(--n)))}
+.svback{background:repeating-linear-gradient(90deg,var(--b) 0,var(--b) calc(100%/var(--n) - 1px),#2f86c9 calc(100%/var(--n) - 1px),#2f86c9 calc(100%/var(--n)));transform-origin:right;animation:svgrow 1s .25s cubic-bezier(.2,.8,.2,1) both;box-shadow:inset 3px 0 0 #fff}
+@keyframes svgrow{from{transform:scaleX(0)}}
+.svlab{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--mute);margin-top:-4px}
+.svlab span{flex:1 1 auto}
+.svlab b{color:var(--b);text-align:right;flex:0 1 auto}
+.svstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.svstats div{background:var(--bg);border-radius:8px;padding:10px 12px}
+.svstats b{display:block;font-size:clamp(24px,2.4vw,32px);line-height:1;color:var(--ink);white-space:nowrap}
+.svstats span{font-size:12.5px;color:var(--mute);line-height:1.3;display:block;margin-top:4px}
+.svseg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13.5px;color:var(--mute)}
+.svseg span{margin-right:2px}
+.svseg button{border:1px solid #c5cbd2;background:#fff;border-radius:18px;padding:4px 14px;font-weight:700;font-size:14px;min-height:36px;color:var(--ink)}
+.svseg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.svn{font-size:12.5px;color:var(--mute)}
+.sv.dk .svk{color:var(--bl)}
+.sv.dk .svbig,.sv.dk .svlike{color:#f5f5f2}
+.sv.dk .svbar{background:rgba(255,255,255,.1)}
+.sv.dk .svkeep{background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.16) calc(100%/var(--n) - 1px),rgba(255,255,255,.06) calc(100%/var(--n) - 1px),rgba(255,255,255,.06) calc(100%/var(--n)))}
+.sv.dk .svback{box-shadow:inset 3px 0 0 #141416}
+.sv.dk .svlab,.sv.dk .svn,.sv.dk .svseg{color:#bdbdb7}
+.sv.dk .svstats div{background:rgba(255,255,255,.07)}
+.sv.dk .svstats b{color:#f5f5f2}
+.sv.dk .svstats span{color:#cfcfca}
+.sv.dk .svseg button{background:transparent;color:#f5f5f2;border-color:#5a5a60}
+.sv.dk .svseg button[aria-pressed=true]{background:var(--b);color:var(--ink);border-color:var(--b)}
+@media(max-width:420px){.svstats{gap:6px}.svstats div{padding:8px}.svstats b{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.svback{animation:none}}
 </style>
 </head>
 <body>
@@ -651,9 +711,21 @@ const counts={today:needN,orders:allPlots().filter(({x})=>x.st==='ordered'&&(x.a
 const tabs=`<div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button type="button" role="tab" data-a="tab" data-v="${k}" aria-pressed="${S.tab===k}">${l}${counts[k]?`<span class="n">${counts[k]}</span>`:''}</button>`).join('')}</div>`;
 const next=t>=0?`<div class="trynext"><span class="tnk">Try this</span><b>${TASKS[t][1]}</b><button type="button" class="btn p small" data-a="task" data-v="${t}">Show me</button></div>`:`<div class="trynext"><span class="tnk">All done</span><b>You've tried everything.</b><button type="button" class="btn ghost small" data-a="reset">Start again</button></div>`;
 if(S.tab==='today'){const hr=new Date().getHours();const g=hr<12?'Morning':hr<18?'Afternoon':'Evening';const oc=overclaims();
-return `<section class="head thead"><div><p class="muted sm">${fL(today)}</p><h1 class="bb">${g}, Jamie</h1><p>What needs you, and what the system has done since last night.</p></div><div class="figs"><div><b>${needN}</b><span>${needN===1?'thing needs':'things need'} you</span></div><div><b>${gbp(oc.t)}</b><span>of overclaims caught</span></div><div><b>${fmtH(S.mins)}</b><span>of admin done for you today</span></div><div><b>${soonDeliveries().length}</b><span>deliveries in the next 7 days</span></div></div></section>${tabs}${next}`;}
+return `${tabs}${next}`;}
 const head=['plots','money'].includes(S.tab)?`<section class="head shead"><div><div class="sites" role="group" aria-label="Sites">${Object.entries(SITES).map(([id,x])=>`<button type="button" data-a="site" data-v="${id}" aria-pressed="${S.site===id}">${x.name}</button>`).join('')}</div><p class="sm">${s.name} for ${s.mc}</p></div><div class="figs"><div><b>${s.base+done}</b><span>of ${s.total} plots complete</span></div><div><b>${wait}</b><span>waiting for sign-off</span></div><div><b>${gbp(ready)}</b><span>ready to invoice</span></div><div><b>${((s.inv-s.cost)/s.inv*100).toFixed(1)}%</b><span>profit so far</span></div></div></section>`:'';
 return `${tabs}${next}${head}`;}
+
+/* time coming back: the same three cases as the proposal (66 hours, £16 an hour) */
+let SAVE=25;
+const SAVES={15:{h:'About 10',k:'About 56',y:'515',m:8237,pay:19,like:'Like another person in the office for more than a day a week.'},25:{h:'16½',k:'49½',y:'858',m:13728,pay:9,like:'Like another person in the office two days a week.'},35:{h:'About 23',k:'About 43',y:'1,201',m:19219,pay:6,like:'Like another person in the office nearly three days a week.'}};
+function savingsHTML(dark){const v=SAVES[SAVE];
+return `<div class="sv${dark?' dk':''}" data-dark="${dark?1:0}"><p class="svk">Your 66 hours of admin a week</p>
+<p class="svbig bb"><span>${v.h}</span> hours back every week</p><p class="svlike">${v.like}</p>
+<div class="svbar" role="img" aria-label="Of 66 hours, ${v.h} come back"><i class="svkeep" style="width:${100-SAVE}%;--n:${(66*(100-SAVE)/100).toFixed(2)}"></i><i class="svback" style="width:${SAVE}%;--n:${(66*SAVE/100).toFixed(2)}"></i></div>
+<div class="svlab"><span>${v.k} hours still done by people</span><b>${v.h} hours back</b></div>
+<div class="svstats"><div><b class="bb">${v.y}</b><span>hours back a year</span></div><div><b class="bb">${gbp(v.m)}</b><span>a year in staff time</span></div><div><b class="bb">${v.pay} months</b><span>to pay for itself</span></div></div>
+<div class="svseg" role="group" aria-label="How much of the 66 hours it saves"><span>If it saves</span>${[15,25,35].map(p=>`<button type="button" data-a="pct" data-v="${p}" aria-pressed="${SAVE===p}">${p}%</button>`).join('')}</div>
+<p class="svn">Our estimate at £16 an hour. The same figures as in our proposal.</p></div>`;}
 
 /* today, Jamie's morning */
 const FILES=[['book','Order book'],['diary','Delivery diary'],['tv','Office TV'],['prices',"Lads' price sheets"],['signoff','Sign-off forms'],['apps','Applications'],['vars','Variations'],['rebate','Rebate sheets'],['hs','H&S sign-sheets']];
@@ -681,11 +753,13 @@ if(x.ack==='late')c.push(['warn',`No reply from ${SUP[x.sup]} about ${ono(x)}`,x
 S.subs.forEach(v=>v.lines.forEach(l=>{const k=chk(l);if(!k.ok)c.push(['bad',`${v.who}'s ${v.id}, plot ${l.p}: ${k.m.charAt(0).toLowerCase()+k.m.slice(1)}`,l.paid?`${gbp(l.c)} held back`:`${gbp(l.c-k.a)} over, held back`]);}));
 const hsn=S.hs.lads.filter(l=>l[1]).length,hsl=S.hs.lads.filter(l=>!l[1]).map(l=>l[0]);c.push([hsl.length?'warn':'ok',`${S.hs.title}: ${hsn} of ${S.hs.lads.length} signed`,hsl.length?`Reminders sent to ${hsl.join(' and ')} this morning`:'Everyone has signed']);
 const reb=S.supInv.reduce((a,v)=>a+v.bg+v.canal,0);c.push(['ok',`${gbp(reb)} of rebate tracked this month`,`From ${S.supInv.length} supplier invoices, every line, nothing typed`]);
-const caught=`<section class="card" id="caught"><div class="row"><h2 class="bb">Caught for you</h2><span class="muted sm">This week</span></div><ul class="clist">${c.map(([k,t,d])=>`<li class="${k}"><span class="cdot"></span><span class="t"><b>${esc(t)}</b><small>${esc(d)}</small></span></li>`).join('')}</ul></section>`;
+const oc=overclaims();const li=([k,t,d])=>`<li class="${k}"><span class="cdot"></span><span class="t"><b>${esc(t)}</b><small>${esc(d)}</small></span></li>`;
+const caught=`<section class="card" id="caught"><div class="row"><h2 class="bb">Caught for you</h2><span class="muted sm">This week</span></div><p class="cbig"><b class="bb">${gbp(oc.t)}</b> of overclaims held back</p><ul class="clist">${c.slice(0,4).map(li).join('')}</ul>${c.length>4?`<details class="cmore"><summary>${c.length-4} more</summary><ul class="clist">${c.slice(4).map(li).join('')}</ul></details>`:''}</section>`;
 const last=S.feed[0];const recent=k=>!!(last&&last.files&&last.files.includes(k)&&Date.now()-(last.t||0)<180000);
-const files=`<section class="card" id="files"><h2 class="bb">Typed once, filled in everywhere</h2><p class="sm muted">The files you keep by hand today. Now they fill themselves in. Tap one to see it.</p><div class="fgrid">${FILES.map(([k,n])=>`<button type="button" class="ftile${recent(k)?' just':''}" data-a="gofile" data-v="${k}"><span class="tk">${TK}</span><span class="t"><b>${n}</b><small>${fileCount(k)}</small></span>${recent(k)?'<i class="jn">Just now</i>':''}</button>`).join('')}</div></section>`;
+const files=`<section class="card" id="files"><div class="row"><h2 class="bb">Typed once, filled in everywhere</h2><span class="sm muted">Tap one to see it</span></div><p class="sm muted">Everything you type in by hand today, now kept up to date for you.</p><div class="fchips">${FILES.map(([k,n])=>`<button type="button" class="fchip${recent(k)?' just':''}" data-a="gofile" data-v="${k}" title="${esc(fileCount(k))}"><span class="tk">${TK}</span>${n}${recent(k)?'<i>Just now</i>':''}</button>`).join('')}</div></section>`;
 const sites=`<section class="card"><h2 class="bb">Your sites</h2><div class="slist">${Object.entries(SITES).map(([id,x])=>{const ps=S.plots[id];const dn=x.base+ps.filter(y=>ORDER.indexOf(y.st)>=5).length;const pc=dn/x.total*100;const m=(x.inv-x.cost)/x.inv*100;const w=ps.filter(y=>y.st==='complete').length;return `<button type="button" class="srow" data-a="gosite" data-v="${id}"><span class="t"><b>${x.name}</b><small>${x.mc}, ${dn} of ${x.total} plots, ${w} waiting for sign-off</small></span><span class="sbar"><i style="width:${pc.toFixed(1)}%"></i></span><span class="spc bb">${m.toFixed(1)}%<small>profit</small></span></button>`;}).join('')}</div></section>`;
-return `<div class="tgrid"><div class="tcol">${needs}${caught}</div><div class="tcol">${files}${sites}</div></div>`;}
+const hr=new Date().getHours();const g=hr<12?'Morning':hr<18?'Afternoon':'Evening';const needN=S.subs.filter(v=>v.st==='jamie').length;
+return `<section class="head thead"><div class="thl"><p class="muted sm">${fL(today)}</p><h1 class="bb">${g}, Jamie</h1><p class="tneed">${needN?`<b>${needN} ${needN===1?'thing needs':'things need'} you.</b>`:'<b>Nothing needs you.</b>'} Everything else is moving on its own.</p><button type="button" class="tdid" data-a="sheet" data-v="1"><b class="bb">${fmtH(S.mins)}</b><span>of admin done for you since last night</span><u>See what it did</u></button></div>${savingsHTML(false)}</section><div class="tgrid3">${needs}${caught}${sites}</div>${files}`;}
 
 /* plots */
 function nextBox(pl){
@@ -825,7 +899,7 @@ if(!tvT)tvT=setInterval(tvTick,1000);}
 /* render */
 function render(){
 const content=({today:vToday,plots:vPlots,orders:vOrders,money:vMoney,journey:vJourney,lads:vLads})[S.tab]();
-$('#app').innerHTML=vTop()+`<div class="main"><div class="content">${content}</div>${vFeed()}</div>`;
+$('#app').innerHTML=vTop()+`<div class="main${S.tab==='today'&&!T.on?' today':''}"><div class="content">${content}</div>${vFeed()}</div>`;
 $('#brand').innerHTML=brandHTML(false);$('#fbrand').innerHTML=brandHTML(true);document.title=co().short+' demo by Neto Labs';
 document.querySelectorAll('.cosw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.co)));
 S.animId=null;S.flash=null;$('#tvbtn').classList.toggle('hint',curTask()===6&&!T.on);initPads();renderNotif();renderTV();applySpot();}
@@ -916,7 +990,7 @@ if(id==='complete'){S.tab='lads';return null;}
 const c=plots().find(x=>x.st===want&&(want!=='ordered'||x.ack==='ok'))||plotBy(265);S.sel=c.p;S.fDate=null;return 'panel';}
 function openTV(){S.tvOpen=true;S.tvN=0;S.tvRot=true;S.did.tv=true;S.lit.delivery=true;}
 function act(a,v){
-if(T.on&&!['tour','again','reset'].includes(a))return;
+if(T.on&&!['tour','again','reset','pct'].includes(a))return;
 const pl=S.sel!=null?plotBy(S.sel):null;let msg='',go=null;S.pushed=false;
 switch(a){
 case 'tour':case 'again':startTour();return;
@@ -956,6 +1030,7 @@ push(`Lewis sends invoice ${id}`,[you('lad','Lewis','Taps Send'),au('app','Check
 case 'tv':openTV();break;
 case 'tvs':S.tvSlide=v;S.tvRot=false;renderTV();return;
 case 'tvclose':S.tvOpen=false;break;
+case 'pct':SAVE=+v;document.querySelectorAll('.sv').forEach(el=>{el.outerHTML=savingsHTML(el.dataset.dark==='1');});return;
 case 'allorders':S.allOrders=!S.allOrders;break;
 case 'hsopen':S.hs.open=true;go='hscard';break;
 case 'hssign':{if(!(PADS[4]&&PADS[4].has)){toast('It needs a signature first. Tap Sign for me.');return;}const me=S.hs.lads.find(y=>y[0]==='Lewis');me[1]=true;S.hs.open=false;S.did.hs=true;const n=S.hs.lads.filter(y=>y[1]).length;const left=S.hs.lads.filter(y=>!y[1]).map(y=>y[0]);
@@ -974,7 +1049,7 @@ const P265=()=>S.plots.har.find(x=>x.p===265);
 const B15=()=>packLines(265).find(l=>l.k==='b15s');
 const val=f=>typeof f==='function'?f():f;
 const TOUR=[
-{ch:'Morning',who:'jamie',title:'Your morning at a glance',text:"What needs you, what the system has caught and what's arriving this week. The numbers fill in from the work itself, so nobody has to keep them up to date.",today:"This lives in an order book, a yearly diary and people's heads.",go(){S.tab='today';},spot:'.thead'},
+{ch:'Morning',who:'jamie',title:'Your morning at a glance',text:"What needs you, and the admin time coming back. Underneath: what's been caught and how each site is doing. It all fills in from the work itself.",today:"This lives in an order book, a yearly diary and people's heads.",go(){S.tab='today';},spot:'.thead'},
 {ch:'Morning',who:'auto',title:'Caught before it costs you',text:"Overnight, Lewis's invoice was read and checked. He's claimed for plot 241, which is already paid, and £40 over his price on plot 249. A supplier that hadn't replied has been chased.",go(){S.tab='today';},spot:'#caught'},
 {ch:'Ordering',who:'all',title:'Your whiteboard, made live',text:"Every plot on Harrington, coloured by where it's at. Ross, Andy and the office all see the same board, on any screen.",today:'The office TV that took over from the whiteboard has been broken for a while.',go(){S.tab='plots';S.site='har';S.sel=null;},spot:'.tiles'},
 {ch:'Ordering',who:'ross',title:'Ross wants plot 265 ordered',text:()=>`He taps it on his iPad. The plot pack comes straight from the tender: ${packLines(265).length} items, about ${gbp(packTotal(265))}. Nothing to look up.`,today:'Ross rings the office. Someone finds the plot in the tender and writes the order in the book by hand.',go(){S.tab='plots';S.site='har';S.sel=null;},spot:'.tiles',tap:'.tile[data-v="265"]',run(){S.sel=265;S.fDate=null;},after:'#panel'},
@@ -1051,7 +1126,7 @@ function coverHTML(){return `<div class="cv"><div class="cvl"><img class="cvlogo
 <p class="cvs">Here's that system working, on made-up plots and prices. Watch one plot go from Ross's order to the money in Xero, and see each step the system does by itself.</p>
 <div class="cvb"><button type="button" class="btn p cvgo" data-a="tour">${PLAY}Watch the tour</button><button type="button" class="btn ghost dk" data-a="explore">Explore it yourself</button></div>
 <p class="cvn">About 3 minutes. Works on a phone, iPad or computer. Pause or skip whenever you like.</p></div>
-<div class="cvr"><div class="hcard"><p class="bb hk">66 hours of admin a week</p>${hoursGrid(16.5)}<p class="hl"><span class="key"></span>If the system gives back a quarter, that's about <b>16½ hours every week</b>. Roughly two working days.</p></div></div></div>
+<div class="cvr"><div class="hcard">${savingsHTML(true)}</div></div></div>
 <p class="cvf">A demo by <b>Neto Labs</b>, for Beaumont Drylining and GDL Concepts</p>`;}
 function finale(){const tev=S.feed.filter(e=>e.tour);const taps=tev.reduce((a,e)=>a+e.steps.filter(s=>!s.auto).length,0);const autos=tev.reduce((a,e)=>a+e.steps.filter(s=>s.auto).length,0);const mins=tev.reduce((a,e)=>a+e.mins,0);const oc=overclaims();
 tourStop();S.co='bd';render();window.scrollTo(0,0);
@@ -1060,7 +1135,7 @@ const c=$('#cover');c.innerHTML=`<div class="cv fv"><div class="cvl"><img class=
 <div class="fstats"><div><b class="bb">${fmtM(mins)}</b><span>of admin done for you in the tour, by our rough times</span></div><div><b class="bb">${gbp(oc.t)}</b><span>of overclaims caught on Lewis's invoice</span></div><div><b class="bb">2 boards</b><span>short on the delivery, caught before site</span></div></div>
 <h3 class="bb">How we'd start</h3><ol class="fsteps"><li><b>Before Christmas</b><span>Quick wins: a shared order book, the delivery calendar on your TV and sign-offs on the iPads.</span></li><li><b>January</b><span>Phase 1 built and tested with Gemma, Ross and Andy: ordering, acknowledgements, sign-offs, health and safety signatures and the lads' invoices.</span></li><li><b>February</b><span>Live for GDL Concepts.</span></li></ol>
 <div class="cvb"><button type="button" class="btn p" data-a="explore" data-v="fresh">Explore it yourself</button><button type="button" class="btn ghost dk" data-a="again">Watch again</button><a class="btn ghost dk" href="mailto:james@netolabs.co.uk?subject=Beaumont%20Drylining%20admin%20system" target="_blank" rel="noopener">Email James</a></div></div>
-<div class="cvr"><div class="hcard"><p class="bb hk">Across all your sites</p>${hoursGrid(16.5)}<p class="hl"><span class="key"></span>A quarter of your 66 hours is about <b>16½ hours a week</b> back, worth around <b>£13,728 a year</b>.</p></div></div></div>
+<div class="cvr"><div class="hcard">${savingsHTML(true)}</div></div></div>
 <p class="cvf">A demo by <b>Neto Labs</b>. Admin times are our rough estimates, to check with Gemma.</p>`;c.hidden=false;c.scrollTop=0;}
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;act(b.dataset.a,b.dataset.v);});
