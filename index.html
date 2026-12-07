@@ -557,6 +557,34 @@ body.touring .trynext{display:none}
 .sv.dk .svseg button[aria-pressed=true]{background:var(--b);color:var(--ink);border-color:var(--b)}
 @media(max-width:420px){.svstats{gap:6px}.svstats div{padding:8px}.svstats b{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.svback{animation:none}}
+
+/* home header without the time card; the weekly digest */
+.thead{grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important}
+.tlinks{display:grid;gap:8px;min-width:min(340px,100%)}
+.tlink{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 14px}
+.tlink:hover{border-color:var(--ink)}
+.tlink b{display:block;font-size:15px}
+.tlink small{display:block;font-size:13px;color:var(--mute)}
+.tli{width:36px;height:36px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;flex:none}
+.tli svg{width:18px;height:18px}
+.digest{position:fixed;inset:0;z-index:55;background:rgba(20,20,22,.55);display:grid;place-items:center;padding:16px;overflow:auto;animation:fadein .2s}
+.digest[hidden]{display:none}
+@keyframes fadein{from{opacity:0}}
+.dgc{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:20px;display:grid;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:rise .35s ease-out;margin:auto}
+.dgh{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.dgh .t{flex:1}
+.dgh b{display:block;font-size:15px}
+.dgh small{display:block;font-size:13px;color:var(--mute)}
+.dgk{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bd)}
+.dgc h2{font-size:clamp(30px,6vw,40px);line-height:.95}
+.dgc h2 span{color:var(--b)}
+.dgl{font-weight:600}
+.dgt td{padding:8px 4px;border-bottom:1px solid var(--line);font-size:14.5px}
+.dgt .num{white-space:nowrap;padding-left:12px}
+.dgc h3{font-size:24px;margin-top:4px}
+.dgu{display:grid;gap:6px;padding-left:18px;list-style:disc;font-size:14.5px}
+.dgy{background:var(--bt);border-radius:8px;padding:10px 12px;font-size:15px}
+@media(max-width:700px){.thead{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </head>
 <body>
@@ -565,6 +593,7 @@ body.touring .trynext{display:none}
 <main class="wrap" id="app"></main>
 <div class="tvwrap" id="tv" hidden role="dialog" aria-label="Office TV"></div>
 <footer class="foot"><div class="wrap"><span id="fbrand"></span><p>A demo built by <b>Neto Labs</b>. Names, plots, prices and figures are made up, and nothing here is connected to your real OneDrive, email or Xero yet. Admin times are our rough estimates of doing each job by hand today.</p></div></footer>
+<div class="digest" id="digest" hidden></div>
 <div class="notif" id="notif" hidden></div>
 <div class="tour" id="tour" hidden role="region" aria-label="Guided tour" aria-live="polite"></div>
 <div class="cover" id="cover" role="dialog" aria-modal="true" aria-label="Welcome"></div>
@@ -727,6 +756,17 @@ return `<div class="sv${dark?' dk':''}" data-dark="${dark?1:0}"><p class="svk">Y
 <div class="svseg" role="group" aria-label="How much of the 66 hours it saves"><span>If it saves</span>${[15,25,35].map(p=>`<button type="button" data-a="pct" data-v="${p}" aria-pressed="${SAVE===p}">${p}%</button>`).join('')}</div>
 <p class="svn">Our estimate at £16 an hour. The same figures as in our proposal.</p></div>`;}
 
+/* Jamie's weekly digest: a sample week, priced with the same rough times as the demo */
+const DIGEST=[['12 orders numbered, saved and sent to suppliers',240],['12 supplier replies checked line by line',180],['14 supplier invoices read, 154 rebate lines filled in',280],['6 plots signed off on the iPad, nothing printed',180],["4 lads' invoices checked against their prices",80],['6 chasers sent to suppliers and lads',30]];
+function renderDigest(){const el=$('#digest');if(!S.digest||T.on){el.hidden=true;el.innerHTML='';return;}el.hidden=false;
+const tot=DIGEST.reduce((a,d)=>a+d[1],0);const oc=overclaims();const reb=S.supInv.reduce((a,v)=>a+v.bg+v.canal,0);const hl=S.hs.lads.filter(l=>!l[1]).length;
+el.innerHTML=`<div class="dgc" role="dialog" aria-modal="true" aria-label="Jamie's weekly digest"><div class="dgh"><span class="nfi">${S.co==='bd'?`<img src="${LOGO.mono}" alt="">`:'GDL'}</span><span class="t"><b>${co().short} weekly digest</b><small>To Jamie, every Friday at 4pm</small></span><button type="button" class="nfx" data-a="digest" data-v="0" aria-label="Close">×</button></div>
+<p class="dgk">Week ending ${fL(addD(W0,4))}</p><h2 class="bb"><span>${fmtH(tot).replace(' hrs',' hours')}</span> of admin done for you this week</h2><p class="dgl">Like another person in the office two days a week.</p>
+<table class="dgt"><tbody>${DIGEST.map(([t,m])=>`<tr><td>${t}</td><td class="num">${fmtM(m)}</td></tr>`).join('')}<tr class="tot"><td>Total</td><td class="num">${fmtM(tot)}</td></tr></tbody></table>
+<h3>Caught this week</h3><ul class="dgu"><li><b>${gbp(oc.t)}</b> held back on Lewis's invoice: a plot already paid, and a price over what was agreed</li><li>Late replies from suppliers chased every morning</li><li><b>${gbp(reb)}</b> of BG and Knauf rebate tracked, every line</li>${hl?`<li>${hl} lads reminded to sign the Harrington RAMS</li>`:''}</ul>
+<p class="dgy">At this rate, that's about <b>858 hours</b> a year back, worth around <b>£13,728</b>.</p>
+<p class="svn">A sample week. Times are our rough estimates of doing each job by hand.</p><button type="button" class="btn p full" data-a="digest" data-v="0">Close</button></div>`;}
+
 /* today, Jamie's morning */
 const FILES=[['book','Order book'],['diary','Delivery diary'],['tv','Office TV'],['prices',"Lads' price sheets"],['signoff','Sign-off forms'],['apps','Applications'],['vars','Variations'],['rebate','Rebate sheets'],['hs','H&S sign-sheets']];
 const FNAME=Object.fromEntries(FILES);
@@ -759,7 +799,7 @@ const last=S.feed[0];const recent=k=>!!(last&&last.files&&last.files.includes(k)
 const files=`<section class="card" id="files"><div class="row"><h2 class="bb">Typed once, filled in everywhere</h2><span class="sm muted">Tap one to see it</span></div><p class="sm muted">Everything you type in by hand today, now kept up to date for you.</p><div class="fchips">${FILES.map(([k,n])=>`<button type="button" class="fchip${recent(k)?' just':''}" data-a="gofile" data-v="${k}" title="${esc(fileCount(k))}"><span class="tk">${TK}</span>${n}${recent(k)?'<i>Just now</i>':''}</button>`).join('')}</div></section>`;
 const sites=`<section class="card"><h2 class="bb">Your sites</h2><div class="slist">${Object.entries(SITES).map(([id,x])=>{const ps=S.plots[id];const dn=x.base+ps.filter(y=>ORDER.indexOf(y.st)>=5).length;const pc=dn/x.total*100;const m=(x.inv-x.cost)/x.inv*100;const w=ps.filter(y=>y.st==='complete').length;return `<button type="button" class="srow" data-a="gosite" data-v="${id}"><span class="t"><b>${x.name}</b><small>${x.mc}, ${dn} of ${x.total} plots, ${w} waiting for sign-off</small></span><span class="sbar"><i style="width:${pc.toFixed(1)}%"></i></span><span class="spc bb">${m.toFixed(1)}%<small>profit</small></span></button>`;}).join('')}</div></section>`;
 const hr=new Date().getHours();const g=hr<12?'Morning':hr<18?'Afternoon':'Evening';const needN=S.subs.filter(v=>v.st==='jamie').length;
-return `<section class="head thead"><div class="thl"><p class="muted sm">${fL(today)}</p><h1 class="bb">${g}, Jamie</h1><p class="tneed">${needN?`<b>${needN} ${needN===1?'thing needs':'things need'} you.</b>`:'<b>Nothing needs you.</b>'} Everything else is moving on its own.</p><button type="button" class="tdid" data-a="sheet" data-v="1"><b class="bb">${fmtH(S.mins)}</b><span>of admin done for you since last night</span><u>See what it did</u></button></div>${savingsHTML(false)}</section><div class="tgrid3">${needs}${caught}${sites}</div>${files}`;}
+return `<section class="head thead"><div class="thl"><p class="muted sm">${fL(today)}</p><h1 class="bb">${g}, Jamie</h1><p class="tneed">${needN?`<b>${needN} ${needN===1?'thing needs':'things need'} you.</b>`:'<b>Nothing needs you.</b>'} Everything else is moving on its own.</p></div><div class="tlinks"><button type="button" class="tlink" data-a="digest" data-v="1"><span class="tli">${IC.email}</span><span><b>Your weekly digest</b><small>What the system did for you this week</small></span></button><button type="button" class="tlink" data-a="sheet" data-v="1"><span class="tli">${SPARK}</span><span><b>Behind the scenes</b><small>Every step it's done since last night</small></span></button></div></section><div class="tgrid3">${needs}${caught}${sites}</div>${files}`;}
 
 /* plots */
 function nextBox(pl){
@@ -902,7 +942,7 @@ const content=({today:vToday,plots:vPlots,orders:vOrders,money:vMoney,journey:vJ
 $('#app').innerHTML=vTop()+`<div class="main${S.tab==='today'&&!T.on?' today':''}"><div class="content">${content}</div>${vFeed()}</div>`;
 $('#brand').innerHTML=brandHTML(false);$('#fbrand').innerHTML=brandHTML(true);document.title=co().short+' demo by Neto Labs';
 document.querySelectorAll('.cosw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.co)));
-S.animId=null;S.flash=null;$('#tvbtn').classList.toggle('hint',curTask()===6&&!T.on);initPads();renderNotif();renderTV();applySpot();}
+S.animId=null;S.flash=null;renderDigest();$('#tvbtn').classList.toggle('hint',curTask()===6&&!T.on);initPads();renderNotif();renderTV();applySpot();}
 
 /* signature pads */
 function initPads(){PADS={};[1,2,3,4].forEach(n=>{const box=document.getElementById('pad'+n);if(!box)return;const c=box.querySelector('canvas');const r=box.getBoundingClientRect();const dpr=window.devicePixelRatio||1;
@@ -1030,6 +1070,7 @@ push(`Lewis sends invoice ${id}`,[you('lad','Lewis','Taps Send'),au('app','Check
 case 'tv':openTV();break;
 case 'tvs':S.tvSlide=v;S.tvRot=false;renderTV();return;
 case 'tvclose':S.tvOpen=false;break;
+case 'digest':S.digest=v==='1';break;
 case 'pct':SAVE=+v;document.querySelectorAll('.sv').forEach(el=>{el.outerHTML=savingsHTML(el.dataset.dark==='1');});return;
 case 'allorders':S.allOrders=!S.allOrders;break;
 case 'hsopen':S.hs.open=true;go='hscard';break;
@@ -1049,7 +1090,7 @@ const P265=()=>S.plots.har.find(x=>x.p===265);
 const B15=()=>packLines(265).find(l=>l.k==='b15s');
 const val=f=>typeof f==='function'?f():f;
 const TOUR=[
-{ch:'Morning',who:'jamie',title:'Your morning at a glance',text:"What needs you, and the admin time coming back. Underneath: what's been caught and how each site is doing. It all fills in from the work itself.",today:"This lives in an order book, a yearly diary and people's heads.",go(){S.tab='today';},spot:'.thead'},
+{ch:'Morning',who:'jamie',title:'Your morning at a glance',text:"What needs you, what's been caught and how each site is doing. It all fills in from the work itself, so nobody has to keep it up to date.",today:"This lives in an order book, a yearly diary and people's heads.",go(){S.tab='today';},spot:'.thead'},
 {ch:'Morning',who:'auto',title:'Caught before it costs you',text:"Overnight, Lewis's invoice was read and checked. He's claimed for plot 241, which is already paid, and £40 over his price on plot 249. A supplier that hadn't replied has been chased.",go(){S.tab='today';},spot:'#caught'},
 {ch:'Ordering',who:'all',title:'Your whiteboard, made live',text:"Every plot on Harrington, coloured by where it's at. Ross, Andy and the office all see the same board, on any screen.",today:'The office TV that took over from the whiteboard has been broken for a while.',go(){S.tab='plots';S.site='har';S.sel=null;},spot:'.tiles'},
 {ch:'Ordering',who:'ross',title:'Ross wants plot 265 ordered',text:()=>`He taps it on his iPad. The plot pack comes straight from the tender: ${packLines(265).length} items, about ${gbp(packTotal(265))}. Nothing to look up.`,today:'Ross rings the office. Someone finds the plot in the tender and writes the order in the book by hand.',go(){S.tab='plots';S.site='har';S.sel=null;},spot:'.tiles',tap:'.tile[data-v="265"]',run(){S.sel=265;S.fDate=null;},after:'#panel'},
@@ -1142,7 +1183,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 $('#tour').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b&&!b.disabled)tourCtl(b.dataset.t);});
 document.addEventListener('keydown',e=>{
 if(T.on){if(e.key==='ArrowRight'){e.preventDefault();tourCtl('next');}else if(e.key==='ArrowLeft'){e.preventDefault();tourCtl('back');}else if(e.key===' '&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();tourCtl('play');}else if(e.key==='Escape')tourCtl('exit');return;}
-if(e.key==='Escape'){if(!$('#cover').hidden){act('explore');return;}if(S.notif){S.notif=null;render();}else if(S.tvOpen){S.tvOpen=false;render();}else if(S.sheet){S.sheet=false;render();}}
+if(e.key==='Escape'){if(!$('#cover').hidden){act('explore');return;}if(S.digest){S.digest=false;render();return;}if(S.notif){S.notif=null;render();}else if(S.tvOpen){S.tvOpen=false;render();}else if(S.sheet){S.sheet=false;render();}}
 if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('tr[data-a]')){e.preventDefault();act(e.target.dataset.a,e.target.dataset.v);}});
 document.addEventListener('input',e=>{if(e.target.id==='mc')S.mc=e.target.value;});
 $('#fav').href=LOGO.mono;
