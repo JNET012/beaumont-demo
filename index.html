@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beaumont Drylining demo by Neto Labs</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="A working demo of the admin system Neto Labs would build for Beaumont Drylining. Press Start the tour.">
+<meta name="description" content="A working demo of the admin system Neto Labs would build for Beaumont Drylining. Press Watch the tour.">
 <meta property="og:title" content="Beaumont Drylining: admin system demo">
-<meta property="og:description" content="A working demo by Neto Labs. Press Start the tour and go at your own pace.">
+<meta property="og:description" content="A working demo by Neto Labs. Press Watch the tour, about 3 minutes.">
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -626,6 +626,7 @@ body.touring .trynext{display:none}
 .tctl .tn.go{background:var(--b);border-color:var(--b);color:var(--ink);animation:tgo 1.6s ease-in-out infinite}
 @keyframes tgo{0%,100%{box-shadow:0 0 0 0 rgba(57,153,227,.55)}50%{box-shadow:0 0 0 8px rgba(57,153,227,0)}}
 @media(prefers-reduced-motion:reduce){.tctl .tn.go{animation:none}}
+.tph{font-style:normal;margin-left:8px;background:var(--bt);color:var(--bd);border-radius:4px;padding:1px 7px;letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -720,11 +721,11 @@ const STATIONS=[
 {id:'ack',today:'Checked by eye against the handwritten order book.',t:'Acknowledgement checked',sys:['email','ai','app'],you:"Only when something doesn't match.",auto:'The reply is read and checked line by line against the order. Late replies are chased.',tech:'An AI reader turns the PDF into lines, then the app compares them with the order.'},
 {id:'delivery',today:'Written in the handwritten yearly diary, then onto the TV, which has been broken for a while.',t:'Delivery on the board and TV',sys:['tv','email'],you:'Nobody.',auto:'The delivery date goes on the board and the TV, and the delivery note marks the plot delivered.',tech:"The office TV shows a page from the app, so there's nothing to type again."},
 {id:'lads',today:'Prices are looked up in the plot price breakdown.',t:'Lads booked in at their price',sys:['office','app'],you:"The office picks who's doing the plot.",auto:"Their price comes from the plot price breakdown, and they're sent the details.",tech:'Prices come from the tender, so they never need building by hand.'},
-{id:'complete',today:'Ross or Andy let the office know.',t:'Plot complete, with photos',sys:['lad','ipad'],you:'Ross marks it complete. Later, the lads do it from their phones.',auto:'Photos are saved and the plot joins the waiting for sign-off list.',tech:'Phase 3: the lads get a simple login on their own phones.'},
+{id:'complete',today:'Ross or Andy let the office know.',t:'Plot complete, with photos',sys:['lad','ipad'],you:'Ross marks it complete. Later, the lads do it from their phones.',auto:'Photos are saved and the plot joins the waiting for sign-off list.',tech:"Phase 3, the lads' app: each lad gets a simple app on his own phone."},
 {id:'signoff',today:'Gemma downloads and prints the forms, then Ross drives round three or four sites at month end.',t:'Signed off on the iPad',sys:['ipad','onedrive'],you:'Ross and the site manager sign.',auto:"The main contractor's own form is filled in, signed, saved and added to the month's application.",tech:'Signatures are stamped onto their PDF form and saved to OneDrive.'},
 {id:'application',today:'Pulled together by hand at month end from the sign-offs.',t:'Application into Xero',sys:['app','xero'],you:'The office checks it and sends it.',auto:'Signed plots and signed variations build the application and a draft invoice in Xero.',tech:"Xero is linked directly, so nothing is typed in twice."},
-{id:'subinv',today:'Checked by hand against the agreed prices.',t:"Lads' invoices checked",sys:['ai','app','xero'],you:'Jamie approves the payment.',auto:'Every line is checked against plot prices and past payments, and a bill goes into Xero.',tech:'The same AI reader and checks as the supplier paperwork.'},
-{id:'rebate',today:'Every line of every invoice typed into the BG and Knauf sheets.',t:'Supplier invoices and rebates',sys:['email','ai','xero'],you:'Nobody.',auto:'Each supplier invoice is read, checked against agreed prices and added to the rebate sheets, with a draft bill in Xero.',tech:'The rebate sheets fill themselves from every invoice line.'},
+{id:'subinv',today:'Checked by hand against the agreed prices.',t:"Lads' invoices checked",sys:['ai','app','xero'],you:"Jamie approves the lads' payment.",auto:'Every line is checked against plot prices and past payments, and a bill goes into Xero.',tech:'The same AI reader and checks as the supplier paperwork.'},
+{id:'rebate',today:'Every line of every invoice typed into the Knauf and BG sheets.',t:'Supplier invoices and rebates',sys:['email','ai','xero'],you:'Nobody.',auto:'Each supplier invoice is read, checked against agreed prices and added to the rebate sheets, with a draft bill in Xero.',tech:'The rebate sheets fill themselves from every invoice line.'},
 {id:'profit',today:"There's no single view of each site.",t:'Profit for every site',sys:['xero','app'],you:'Jamie looks.',auto:"Income and costs from Xero give each site's profit, kept up to date by itself.",tech:'Read from Xero every night.'}];
 const TASKS=[['order','Order plot 265 for Ross'],['ack',"Sort out a supplier's reply"],['sign','Sign off a finished plot'],['app',"Send this month's application to Xero"],['lewis',"Pass Lewis's invoice to Jamie"],['rebate','Bring in a supplier invoice'],['tv','Open the office TV'],['lads',"Try the lads' app"],['hs','Sign the RAMS as Lewis']];
 const TABS=[['today','Today'],['plots','Plots'],['orders','Orders'],['money','Money'],['lads',"Lads' app"]];
@@ -787,13 +788,13 @@ return `${tabs}${next}${head}`;}
 
 /* time coming back: the same three cases as the proposal (66 hours, £16 an hour) */
 let SAVE=25;
-const SAVES={15:{h:'About 10',k:'About 56',y:'515',m:8237,pay:19,like:'Like another person in the office for more than a day a week.'},25:{h:'16½',k:'49½',y:'858',m:13728,pay:9,like:'Like another person in the office two days a week.'},35:{h:'About 23',k:'About 43',y:'1,201',m:19219,pay:6,like:'Like another person in the office nearly three days a week.'}};
+const SAVES={15:{h:'About 10',k:'About 56',y:'515',m:8237,pay:19,like:'More than a working day.'},25:{h:'About 16½',k:'About 49½',y:'858',m:13728,pay:9,like:'Roughly two working days.'},35:{h:'About 23',k:'About 43',y:'1,201',m:19219,pay:6,like:'Nearly three working days.'}};
 function savingsHTML(dark){const v=SAVES[SAVE];
 return `<div class="sv${dark?' dk':''}" data-dark="${dark?1:0}"><p class="svk">Your 66 hours of admin a week</p>
 <p class="svbig bb"><span>${v.h}</span> hours back every week</p><p class="svlike">${v.like}</p>
-<div class="svbar" role="img" aria-label="Of 66 hours, ${v.h} come back"><i class="svkeep" style="width:${100-SAVE}%;--n:${(66*(100-SAVE)/100).toFixed(2)}"></i><i class="svback" style="width:${SAVE}%;--n:${(66*SAVE/100).toFixed(2)}"></i></div>
+<div class="svbar" role="img" aria-label="Of 66 hours, ${v.h.replace('About','about')} come back"><i class="svkeep" style="width:${100-SAVE}%;--n:${(66*(100-SAVE)/100).toFixed(2)}"></i><i class="svback" style="width:${SAVE}%;--n:${(66*SAVE/100).toFixed(2)}"></i></div>
 <div class="svlab"><span>${v.k} hours still done by people</span><b>${v.h} hours back</b></div>
-<div class="svstats"><div><b class="bb">${v.y}</b><span>hours back a year</span></div><div><b class="bb">${gbp(v.m)}</b><span>a year in staff time</span></div><div><b class="bb">${v.pay} months</b><span>to pay for itself</span></div></div>
+<div class="svstats"><div><b class="bb">${v.y}</b><span>hours back a year</span></div><div><b class="bb">${gbp(v.m)}</b><span>a year in staff time</span></div><div><b class="bb">${v.pay} months</b><span>for the quick wins and Phase 1 to pay for themselves</span></div></div>
 <div class="svseg" role="group" aria-label="How much of the 66 hours it saves"><span>If it saves</span>${[15,25,35].map(p=>`<button type="button" data-a="pct" data-v="${p}" aria-pressed="${SAVE===p}">${p}%</button>`).join('')}</div>
 <p class="svn">Our estimate at £16 an hour. The same figures as in our proposal.</p></div>`;}
 
@@ -802,14 +803,14 @@ const DIGEST=[['12 orders numbered, saved and sent to suppliers',240],['12 suppl
 function renderDigest(){const el=$('#digest');if(!S.digest||T.on){el.hidden=true;el.innerHTML='';return;}el.hidden=false;
 const tot=DIGEST.reduce((a,d)=>a+d[1],0);const oc=overclaims();const reb=S.supInv.reduce((a,v)=>a+v.bg+v.canal,0);const hl=S.hs.lads.filter(l=>!l[1]).length;
 el.innerHTML=`<div class="dgc" role="dialog" aria-modal="true" aria-label="Jamie's weekly digest"><div class="dgh"><span class="nfi">${S.co==='bd'?`<img src="${LOGO.mono}" alt="">`:'GDL'}</span><span class="t"><b>${co().short} weekly digest</b><small>To Jamie, every Friday at 4pm</small></span><button type="button" class="nfx" data-a="digest" data-v="0" aria-label="Close">×</button></div>
-<p class="dgk">Week ending ${fL(addD(W0,4))}</p><h2 class="bb"><span>${fmtH(tot).replace(' hrs',' hours')}</span> of admin done for you this week</h2><p class="dgl">Like another person in the office two days a week.</p>
+<p class="dgk">Week ending ${fL(addD(W0,4))}</p><h2 class="bb"><span>${fmtH(tot).replace(' hrs',' hours')}</span> of admin done for you this week</h2><p class="dgl">Roughly two working days.</p>
 <table class="dgt"><tbody>${DIGEST.map(([t,m])=>`<tr><td>${t}</td><td class="num">${fmtM(m)}</td></tr>`).join('')}<tr class="tot"><td>Total</td><td class="num">${fmtM(tot)}</td></tr></tbody></table>
-<h3>Caught this week</h3><ul class="dgu"><li><b>${gbp(oc.t)}</b> held back on Lewis's invoice: a plot already paid, and a price over what was agreed</li><li>Late replies from suppliers chased every morning</li><li><b>${gbp(reb)}</b> of BG and Knauf rebate tracked, every line</li>${hl?`<li>${hl} lads reminded to sign the Harrington RAMS</li>`:''}</ul>
+<h3>Caught this week</h3><ul class="dgu"><li><b>${gbp(oc.t)}</b> held back on Lewis's invoice: a plot already paid, and a price over what was agreed</li><li>Late replies from suppliers chased every morning</li><li><b>${gbp(reb)}</b> of Knauf and BG rebate tracked, every line</li>${hl?`<li>${hl} lads reminded to sign the Harrington RAMS</li>`:''}</ul>
 <p class="dgy">At this rate, that's about <b>858 hours</b> a year back, worth around <b>£13,728</b>.</p>
 <p class="svn">A sample week. Times are our rough estimates of doing each job by hand.</p><button type="button" class="btn p full" data-a="digest" data-v="0">Close</button></div>`;}
 
 /* today, Jamie's morning */
-const FILES=[['book','Order book'],['diary','Delivery diary'],['tv','Office TV'],['prices',"Lads' price sheets"],['signoff','Sign-off forms'],['apps','Applications'],['vars','Variations'],['rebate','Rebate sheets'],['hs','H&S sign-sheets']];
+const FILES=[['book','Order book'],['diary','Delivery diary'],['tv','Office TV'],['prices',"Lads' price sheets"],['signoff','Sign-off forms'],['apps','Applications'],['vars','Variations'],['rebate','Rebate sheets'],['hs','Health and safety']];
 const FNAME=Object.fromEntries(FILES);
 function fileCount(k){const ap=allPlots();switch(k){
 case 'book':return `${ap.filter(({x})=>x.no).length} orders, numbered`;
@@ -919,22 +920,22 @@ const signed=ps.filter(x=>x.st==='signed');const vos=S.site==='har'?S.vo:[];cons
 const tot=signed.reduce((a,x)=>a+htOf(x.p).sell,0)+vsig.reduce((a,v)=>a+v.val,0);
 const wait=ps.filter(x=>x.st==='complete');
 let voForm='';if(S.voSign){const v=S.vo.find(y=>y.id===S.voSign);voForm=`<div class="next"><p><b>${v.id}: ${v.t}, plot ${v.p}, ${gbp(v.val)}.</b> The site manager signs it on Ross's iPad.</p><div class="pad" id="pad3"><canvas></canvas><span class="ph">Site manager signs here</span></div><div class="seg"><button type="button" class="btn ghost small" data-a="auto" data-v="3">Auto-sign</button><button type="button" class="btn ghost small" data-a="clear" data-v="3">Clear</button></div><button type="button" class="btn p full" data-a="vosave">Save the signed variation</button></div>`;}
-const app=`<section class="card" id="appcard"><div class="row"><h2 class="bb">${s.name} application, ${MONTH}</h2></div><p class="sm muted">For ${s.mc}. Built from signed-off plots and signed variations, so nothing is copied across files.</p>
+const app=`<section class="card" id="appcard"><div class="row"><h2 class="bb">${s.name} application, ${MONTH}</h2><span class="pill b">Phase 2</span></div><p class="sm muted">For ${s.mc}. Built from signed-off plots and signed variations, so nothing is copied across files.</p>
 ${signed.length||vos.length?`<div class="scroll"><table><tbody>${signed.map(x=>`<tr><td>Plot ${x.p}, ${htOf(x.p).label}, 100%</td><td class="num">${gbp(htOf(x.p).sell)}</td></tr>`).join('')}${vos.filter(v=>v.st!=='invoiced').map(v=>`<tr><td>${v.id}, ${v.t}, plot ${v.p} ${v.st==='waiting'?'<span class="pill warn">Not signed yet</span>':''}</td><td class="num${v.st==='signed'?'':' muted'}">${gbp(v.val)}</td></tr>`).join('')}${tot?`<tr class="tot"><td>Total, before retention and VAT</td><td class="num">${gbp(tot)}</td></tr>`:''}</tbody></table></div>`:''}
 ${vos.some(v=>v.st==='waiting')&&!S.voSign?`<button type="button" class="btn ghost small" style="justify-self:start" data-a="vosign" data-v="VO-015">Get VO-015 signed on the iPad</button>`:''}${voForm}
 ${tot?`<button type="button" class="btn p full${t===3?' hint':''}" data-a="xeroapp">Create the application in Xero</button>`:'<p class="sm">Nothing ready yet. Plots and variations appear here as soon as they\'re signed.</p>'}
 ${S.lastApp[S.site]?`<p class="alert ok">Draft invoice for ${gbp(S.lastApp[S.site])} created in Xero for ${s.mc}. Check it in Xero, then send.</p>`:''}
 <h3>Waiting for sign-off</h3>${wait.length?`<div class="chips">${wait.map(x=>`<button type="button" class="chip st-complete" data-a="plot" data-v="${x.p}" aria-label="Plot ${x.p}">${x.p}</button>`).join('')}</div><p class="sm muted">Finished but not signed. These are the ones to chase at month end.</p>`:'<p class="sm">None. Every finished plot is signed off.</p>'}</section>`;
 const subs=S.subs.filter(v=>v.site===S.site);
-const subH=`<section class="card" id="lewis"><h2 class="bb">Lads' invoices</h2><p class="sm muted">Each line is checked against the agreed plot price and what's already been paid.</p>${subs.length?subs.map(v=>{const r=v.lines.map(l=>({...l,...chk(l)}));const okT=r.filter(x=>x.ok).reduce((a,x)=>a+x.c,0);const q=r.filter(x=>!x.ok).length;
+const subH=`<section class="card" id="lewis"><div class="row"><h2 class="bb">Lads' invoices</h2><span class="pill b">Phase 1</span></div><p class="sm muted">Each line is checked against the agreed plot price and what's already been paid.</p>${subs.length?subs.map(v=>{const r=v.lines.map(l=>({...l,...chk(l)}));const okT=r.filter(x=>x.ok).reduce((a,x)=>a+x.c,0);const q=r.filter(x=>!x.ok).length;
 return `<div class="row"><h3>${v.who}, ${v.id}</h3><span class="pill ${v.st==='paid'?'ok':v.st==='jamie'?'b':'warn'}">${v.st==='paid'?'Approved to pay':v.st==='jamie'?'With Jamie':'To check'}</span></div>${v.app?'<p class="sm muted">Sent from the lads\' app, already checked.</p>':''}<div class="scroll"><table><thead><tr><th>Plot</th><th>Work</th><th class="num">Claimed</th><th>Check</th></tr></thead><tbody>${r.map(x=>`<tr class="${x.ok?'':'bad'}"><td>${x.p}</td><td>${WORK[x.w]}</td><td class="num">${gbp(x.c)}</td><td>${x.ok?TICK:`<span class="flag">${x.m}</span>`}</td></tr>`).join('')}</tbody></table></div>
 ${v.st==='new'?`<button type="button" class="btn p full${t===4&&v.id==='LW-118'?' hint':''}" data-a="subpass" data-v="${v.id}">${q?`Pass ${gbp(okT)} to Jamie, query ${q} lines`:`Pass ${gbp(okT)} to Jamie`}</button>`:v.st==='jamie'?`<button type="button" class="btn p full" data-a="subpay" data-v="${v.id}">Approve payment (Jamie)</button>`:`<p class="alert ok">${gbp(okT)} approved to pay, with a bill in Xero.</p>`}`;}).join(''):'<p class="sm">No lads\' invoices waiting for this site.</p>'}</section>`;
 const inv=S.supInv;const bg=inv.reduce((a,v)=>a+v.bg,0),cn=inv.reduce((a,v)=>a+v.canal,0);
-const reb=`<section class="card" id="rebates"><h2 class="bb">Supplier invoices and rebates</h2><p class="sm muted">Every supplier invoice is read, checked against the agreed prices and added to the rebate sheets. No more keying in each line.</p>
-<div class="stats rstats"><div class="stat"><b>${gbp(bg)}</b><span>BG rebate this month</span></div><div class="stat"><b>${gbp(cn)}</b><span>Knauf rebate this month</span></div><div class="stat"><b>${inv.reduce((a,v)=>a+v.lines,0)}</b><span>lines filled in for you</span></div></div>
+const reb=`<section class="card" id="rebates"><div class="row"><h2 class="bb">Supplier invoices and rebates</h2><span class="pill b">Phase 2</span></div><p class="sm muted">Every supplier invoice is read, checked against the agreed prices and added to the rebate sheets. No more keying in each line.</p>
+<div class="stats rstats"><div class="stat"><b>${gbp(cn)}</b><span>Knauf rebate this month</span></div><div class="stat"><b>${gbp(bg)}</b><span>BG rebate this month</span></div><div class="stat"><b>${inv.reduce((a,v)=>a+v.lines,0)}</b><span>lines filled in for you</span></div></div>
 <div class="scroll"><table><thead><tr><th>Latest invoices</th><th class="num">Lines</th><th class="num">Value</th></tr></thead><tbody>${inv.slice().reverse().slice(0,5).map(v=>`<tr${v.fresh?' class="sel"':''}><td><b>${v.no}</b><span class="sub">${SITES[v.site].name} ${v.p}, ${SUP[v.sup]}</span></td><td class="num">${v.lines}</td><td class="num">${gbp(v.total)}</td></tr>`).join('')}</tbody></table></div><p class="sm muted">${inv.length} supplier invoices this month, every line checked.</p>
 <button type="button" class="btn demo full${t===5?' hint':''}" data-a="supinv">Demo: a supplier invoice arrives</button></section>`;
-return `<section class="card" id="profit"><div class="row"><h2 class="bb">Profit by site</h2><span class="muted sm">From Xero, updated every night</span></div><div class="sitecards">${sitecards}</div></section><div class="ogrid"><div style="display:grid;gap:16px">${app}</div><div style="display:grid;gap:16px">${subH}${reb}</div></div>`;}
+return `<section class="card" id="profit"><div class="row"><h2 class="bb">Profit by site</h2><span class="pill b">Phase 2</span></div><p class="sm muted">From Xero, updated every night.</p><div class="sitecards">${sitecards}</div></section><div class="ogrid"><div style="display:grid;gap:16px">${app}</div><div style="display:grid;gap:16px">${subH}${reb}</div></div>`;}
 
 /* journey */
 function vJourney(){const n=STATIONS.filter(x=>S.lit[x.id]).length;
@@ -952,7 +953,7 @@ const inv=`<div class="card"><h3>This fortnight's invoice</h3>${due.length?`<tab
 const hs=S.hs,me=hs.lads.find(l=>l[0]==='Lewis'),hn=hs.lads.filter(l=>l[1]).length;
 const hsCard=me[1]?`<div class="card hsdone"><p><span class="tk">${TK}</span><span><b>Signed:</b> ${hs.title}</span></p></div>`:`<div class="card" id="hscard"><div class="row"><h3>To sign</h3><span class="pill warn">By Friday</span></div><p><b>${hs.title}</b><br><span class="sm muted">${hs.note}. Sent by the office.</span></p>${hs.open?`<ul class="hslist">${hs.lines.map(l=>`<li>${l}</li>`).join('')}</ul><div class="pad" id="pad4"><canvas></canvas><span class="ph">Lewis signs here</span></div><div class="seg"><button type="button" class="btn ghost small" data-a="auto" data-v="4">Sign for me</button><button type="button" class="btn ghost small" data-a="clear" data-v="4">Clear</button></div><button type="button" class="btn p full${t===8?' hint':''}" data-a="hssign">I've read it. Sign</button>`:`<button type="button" class="btn p full${t===8?' hint':''}" data-a="hsopen">Read and sign</button>`}</div>`;
 const office=`<section class="card" id="hsoffice"><div class="row"><h2 class="bb">Health and safety signatures</h2><span class="pill b">Phase 1</span></div><p class="sm muted">What the office sees. Signed copies go in the site folder, and a reminder goes each morning to anyone who hasn't signed.</p><div class="row"><h3>${hs.title}</h3><span class="pill ${hn===hs.lads.length?'ok':'warn'}">${hn} of ${hs.lads.length} signed</span></div><ul class="hslads">${hs.lads.map(([w,ok])=>`<li><span>${w}</span>${ok?`<span class="okt">${TICK}Signed</span>`:'<span class="sm muted">Reminder sent this morning</span>'}</li>`).join('')}</ul></section>`;
-return `<section class="card"><div class="row"><h2 class="bb">Lads' app</h2><span class="pill b">Phase 3</span></div><p>Health and safety signing comes first, in Phase 1: the lads get a link by text and sign on their phones. Later, each lad gets a simple app where he marks plots complete with photos and his invoice builds itself. Here is Lewis's.</p></section>
+return `<section class="card"><div class="row"><h2 class="bb">Lads' app</h2><span class="pill b">Phase 3</span></div><p>Health and safety signing comes first, in Phase 1: the lads get a link by text and sign on their phones. Later in 2027, each lad gets a simple app on his own phone, where he marks plots complete with photos and his invoice builds itself at his agreed prices. Here is Lewis's.</p></section>
 <div class="lgrid"><div class="lphone"><div class="lbar">${brandHTML(false)}<b class="sm">Lewis</b></div><div class="lbody">${hsCard}<div class="card"><h3>My plots at Harrington</h3>${rows}</div>${pan}${inv}</div></div>${office}</div>`;}
 
 /* the TV */
@@ -1051,7 +1052,7 @@ function subPay(id){const v=S.subs.find(y=>y.id===id);if(!v||v.st!=='jamie')retu
 push(`Jamie approves ${v.who}'s pay`,[you('phone','Jamie','Taps Approve on his phone'),au('xero',`Bill in Xero: ${gbp(okT)}`),au('app',"Plots marked paid, so they can't be paid twice")],['subinv'],5);return `${v.who}'s pay approved.`;}
 function supInvoice(){const cands=allPlots().filter(({x,site:sid})=>ORDER.indexOf(x.st)>=3&&!S.supInv.some(v=>v.site===sid&&v.p===x.p)).sort((a,b)=>b.x.no-a.x.no);
 const pick=cands.find(o=>o.x.no>S.seq0)||cands.find(o=>o.site==='har')||cands[0];if(!pick)return '';const inv=mkInv(pick.site,pick.x.p,(pick.x.sup==='sev'?'SS-':'TB-')+(++S.invSeq),0);inv.fresh=true;S.supInv.forEach(v=>{delete v.fresh;});S.supInv.push(inv);S.did.rebate=true;
-push(`${SUP[inv.sup]} invoice ${inv.no}`,[au('email','Invoice arrives as a PDF'),au('ai',`Read: ${inv.lines} lines, matched to ${ono(pick.x)}`),au('app','Prices checked: every line matches'),au('app',`Rebate sheets updated: ${gbp(inv.bg)} BG, ${gbp(inv.canal)} Knauf`),au('xero',`Draft bill in Xero: ${gbp(inv.total)}`)],['rebate'],20);
+push(`${SUP[inv.sup]} invoice ${inv.no}`,[au('email','Invoice arrives as a PDF'),au('ai',`Read: ${inv.lines} lines, matched to ${ono(pick.x)}`),au('app','Prices checked: every line matches'),au('app',`Rebate sheets updated: ${gbp(inv.canal)} Knauf, ${gbp(inv.bg)} BG`),au('xero',`Draft bill in Xero: ${gbp(inv.total)}`)],['rebate'],20);
 return `Invoice ${inv.no} read and the rebate sheets updated.`;}
 
 function goTask(i){
@@ -1141,17 +1142,17 @@ const TOUR=[
 {ch:'The supplier',who:'auto',title:'The TV fills itself in',text:'In place of the broken Yodeck screen: deliveries, plot starts and patching for the week, live from the plots. The new delivery is ringed in blue.',go(){S.tvOpen=true;S.tvRot=false;S.tvSlide=dk(P265().date)>=addD(W0,7)?'next':'week';},spot:'#tv .tev.new'},
 {ch:'On site',who:'auto',title:'Delivered and filed',text:()=>`${SUP.sev} email the signed delivery note. It's read, matched to the order and saved in the site folder. Plot 265 is ready for the lads.`,go(){S.tvOpen=false;S.tab='plots';S.site='har';S.sel=265;},spot:'#panel',run(){deliverPlot(P265(),'har');},after:'#panel'},
 {ch:'On site',who:'office',title:'Lewis booked in at his price',text:()=>`His price comes from the tender: board and fix ${gbp(htOf(265).fix)}, tape and join ${gbp(htOf(265).tj)}. He's sent the plot details.`,today:'Prices are looked up in the plot price breakdown.',go(){S.tab='plots';S.site='har';S.sel=265;},spot:'#panel',tap:'#panel [data-a="lads"][data-v="Lewis"]',run(){bookLad(P265(),'har','Lewis');},after:'#panel'},
-{ch:'On site',who:'lewis',title:'Finished, with photos',text:'Later on, each lad gets a simple app on his phone. He marks the plot complete with photos, and his invoice builds itself at his agreed price. He signs health and safety documents on it too.',go(){S.tab='lads';S.lad.plot=null;S.lad.photos=[];},spot:'.lphone',
+{ch:'On site',ph:'Phase 3',who:'lewis',title:'Finished, with photos',text:"In the lads' app, each lad marks the plot complete on his own phone, with photos, and his invoice builds itself at his agreed prices. Health and safety signing on their phones comes sooner, in Phase 1.",go(){S.tab='lads';S.lad.plot=null;S.lad.photos=[];},spot:'.lphone',
  anim:async tok=>{const ok=()=>tok===T.tok;await tapFx('[data-a="lcomp"][data-v="265"]');if(!ok())return;S.lad.plot=265;S.lad.photos=[];render();await W(600);if(!ok())return;
  for(const ph of [265,318]){await tapFx('[data-a="lphoto"]');if(!ok())return;S.lad.photos.push(ph);render();await W(400);if(!ok())return;}},
  tap:'[data-a="lconfirm"]',run(){S.lad.plot=265;S.lad.photos=[265,318];ladConfirm();},after:'.lphone'},
 {ch:'On site',who:'ross',title:'Signed off on the iPad',text:"The main contractor's own form, filled in for you. Ross and their site manager sign it there and then. It's saved to OneDrive and added to this month's application.",today:'Gemma downloads and prints the forms, then Ross drives round three or four sites at month end.',go(){S.tab='plots';S.site='har';S.sel=265;},spot:'#panel .sigs',
  anim:async tok=>{await animSign(1,850);if(tok!==T.tok)return;await W(250);if(tok!==T.tok)return;await animSign(2,850);},tap:'#panel [data-a="sign"]',run(){signPlot(P265(),'har');},after:'#panel'},
-{ch:'Money',who:'office',title:"The month's application, built for you",text:'Signed plots and signed variations make up the application, and a draft invoice goes straight into Xero. Nothing is copied across files.',go(){S.tab='money';S.site='har';},spot:'#appcard',tap:'#appcard [data-a="xeroapp"]',run(){xeroApp();},after:'#appcard'},
-{ch:'Money',who:'jamie',title:"Lewis's invoice, already checked",text:"The two lines that don't match are held back and Lewis is emailed about them. The rest goes to Jamie, who approves it from his phone, and a bill goes into Xero.",today:'The office checks each invoice by hand, then Jamie marks the plots off his breakdown.',go(){S.tab='money';S.site='har';S.notif=null;},spot:'#lewis',
+{ch:'Money',ph:'Phase 2',who:'office',title:"The month's application, built for you",text:'Signed plots and signed variations make up the application, and a draft invoice goes straight into Xero. Nothing is copied across files.',go(){S.tab='money';S.site='har';},spot:'#appcard',tap:'#appcard [data-a="xeroapp"]',run(){xeroApp();},after:'#appcard'},
+{ch:'Money',who:'jamie',title:"Lewis's invoice, already checked",text:"The two lines that don't match are held back and Lewis is emailed about them. The rest goes to Jamie, who approves it from his phone. Once Xero is linked in Phase 2, the bill goes straight in.",today:'The office checks each invoice by hand, then Jamie marks the plots off his breakdown.',go(){S.tab='money';S.site='har';S.notif=null;},spot:'#lewis',
  anim:async tok=>{await tapFx('#lewis [data-a="subpass"][data-v="LW-118"]');if(tok!==T.tok)return;subPass('LW-118');render();await W(1500);},tap:'#notif [data-a="napay"]',run(){subPass('LW-118');subPay('LW-118');S.notif=null;},after:'#lewis'},
-{ch:'Money',who:'auto',title:'Rebates fill themselves in',text:"When a supplier invoice arrives, it's read and checked against your agreed prices. Every line goes into the BG and Knauf rebate sheets, and a draft bill goes into Xero.",today:'Every line of every invoice is typed into the rebate sheets by hand.',go(){S.tab='money';S.site='har';},spot:'#rebates',run(){supInvoice();},after:'#rebates'},
-{ch:'Money',who:'jamie',title:'Profit for every site',text:'Income and costs come in from Xero every night, so you can see how each site is doing without asking anyone.',today:"There's no single view of each site.",go(){S.tab='money';S.site='har';},spot:'#profit'},
+{ch:'Money',ph:'Phase 2',who:'auto',title:'Rebates fill themselves in',text:"When a supplier invoice arrives, it's read and checked against your agreed prices. Every line goes into the Knauf and BG rebate sheets, and a draft bill goes into Xero.",today:'Every line of every invoice is typed into the rebate sheets by hand.',go(){S.tab='money';S.site='har';},spot:'#rebates',run(){supInvoice();},after:'#rebates'},
+{ch:'Money',ph:'Phase 2',who:'jamie',title:'Profit for every site',text:'Income and costs come in from Xero every night, so you can see how each site is doing without asking anyone.',today:"There's no single view of each site.",go(){S.tab='money';S.site='har';},spot:'#profit'},
 {ch:'GDL Concepts',who:'office',title:'Ready for GDL Concepts',text:"When the contracts move over, it's one setting. The name changes on every screen and document, and new orders start GDL. Old orders keep their BD numbers.",go(){S.tab='orders';},spot:'.cosw',tap:'.cosw [data-v="gdl"]',run(){S.co='gdl';},after:'.nav'}];
 
 const W=ms=>new Promise(r=>{T.timers.push(setTimeout(r,ms));});
@@ -1170,7 +1171,7 @@ const stepsN=steps=>`<ol class="steps anim">${steps.map((s,i)=>`<li class="${s.a
 function narr(){const el=$('#tour');if(!T.on){el.hidden=true;el.innerHTML='';return;}el.hidden=false;const st=TOUR[T.i];const [ic,wn,wh]=WHO[st.who];
 const tm=S.feed.filter(e=>e.tour).reduce((a,e)=>a+e.mins,0);const steps=T.phase!=='lead'&&T.steps&&T.steps.length?T.steps:null;
 el.innerHTML=`<div class="tbar">${TOUR.map((x,j)=>`<i class="${j<T.i?'d':j===T.i?'c':''}"></i>`).join('')}</div>
-<div class="tmeta"><span class="tch">${st.ch}</span><span>${T.i+1} of ${TOUR.length}</span></div>
+<div class="tmeta"><span class="tch">${st.ch}${st.ph?`<i class="tph">${st.ph}</i>`:''}</span><span>${T.i+1} of ${TOUR.length}</span></div>
 <div class="twho${st.who==='auto'?' auto':''}"><span class="ic" aria-hidden="true">${ic}</span><b>${wn}</b><span>${wh}</span></div>
 <h2 class="bb">${esc(val(st.title))}</h2><p class="tx">${esc(val(st.text))}</p>
 ${st.today?`<p class="ttoday"><b>Today:</b> ${esc(st.today)}</p>`:''}
@@ -1194,7 +1195,7 @@ function tourGo(i){clearT();T.tok++;S=fresh();PADS={};for(let j=0;j<i;j++){const
 function startTour(){$('#cover').hidden=true;T.on=true;document.body.classList.add('touring');window.scrollTo(0,0);tourGo(0);}
 function tourStop(){T.on=false;clearT();T.tok++;T.spot=null;document.body.classList.remove('touring');S.notif=null;S.tvOpen=false;narr();applySpot();}
 function tourCtl(k){if(!T.on)return;
-if(k==='exit'){tourStop();render();toast('Tour closed. Have a look around, or press Tour to start it again.');return;}
+if(k==='exit'){tourStop();render();toast('Tour closed. Have a look around, or press Tour to watch it again.');return;}
 if(k==='next'){if(T.i+1>=TOUR.length){finale();return;}tourGo(T.i+1);return;}
 if(k==='back'&&T.i>0)tourGo(T.i-1);}
 
@@ -1203,9 +1204,9 @@ function hoursGrid(f){let h='';for(let i=0;i<66;i++){const c=i<Math.floor(f)?'on
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>';
 function coverHTML(){return `<div class="cv"><div class="cvl"><img class="cvlogo" src="${LOGO.rev}" alt="Beaumont Drylining Ltd"><p class="cvk">Prepared for Jamie by Neto Labs</p>
 <blockquote><p class="bb">“In theory, we input it once and it populates the rest.”</p><cite>Jamie, on our call</cite></blockquote>
-<p class="cvs">Here's that system working, on made-up plots and prices. Follow one plot from Ross's order to the money in Xero, and see each step the system does by itself.</p>
-<div class="cvb"><button type="button" class="btn p cvgo" data-a="tour">${PLAY}Start the tour</button><button type="button" class="btn ghost dk" data-a="explore">Explore it yourself</button></div>
-<p class="cvn">17 short steps. Press Next when you're ready for each one. Works on a phone, iPad or computer.</p></div>
+<p class="cvs">Here's that system working, on made-up plots and prices. Watch one plot go from Ross's order to the money in Xero, and see each step the system does by itself.</p>
+<div class="cvb"><button type="button" class="btn p cvgo" data-a="tour">${PLAY}Watch the tour</button><button type="button" class="btn ghost dk" data-a="explore">Explore it yourself</button></div>
+<p class="cvn">About 3 minutes. Press Next when you're ready for each step. Works on a phone, iPad or computer.</p></div>
 <div class="cvr"><div class="hcard">${savingsHTML(true)}</div></div></div>
 <p class="cvf">A demo by <b>Neto Labs</b>, for Beaumont Drylining and GDL Concepts</p>`;}
 function finale(){const tev=S.feed.filter(e=>e.tour);const taps=tev.reduce((a,e)=>a+e.steps.filter(s=>!s.auto).length,0);const autos=tev.reduce((a,e)=>a+e.steps.filter(s=>s.auto).length,0);const mins=tev.reduce((a,e)=>a+e.mins,0);const oc=overclaims();
@@ -1213,8 +1214,8 @@ tourStop();S.co='bd';render();window.scrollTo(0,0);
 const c=$('#cover');c.innerHTML=`<div class="cv fv"><div class="cvl"><img class="cvlogo sm" src="${LOGO.rev}" alt="Beaumont Drylining Ltd"><p class="cvk">That's one plot, start to finish</p>
 <h2 class="bb fh">People tapped ${taps} times. The system did ${autos} steps by itself.</h2>
 <div class="fstats"><div><b class="bb">${fmtM(mins)}</b><span>of admin done for you in the tour, by our rough times</span></div><div><b class="bb">${gbp(oc.t)}</b><span>of overclaims caught on Lewis's invoice</span></div><div><b class="bb">2 boards</b><span>short on the delivery, caught before site</span></div></div>
-<h3 class="bb">How we'd start</h3><ol class="fsteps"><li><b>Before Christmas</b><span>Quick wins: a shared order book, the delivery calendar on your TV and sign-offs on the iPads.</span></li><li><b>January</b><span>Phase 1 built and tested with Gemma, Ross and Andy: ordering, acknowledgements, sign-offs, health and safety signatures and the lads' invoices.</span></li><li><b>February</b><span>Live for GDL Concepts.</span></li></ol>
-<div class="cvb"><button type="button" class="btn p" data-a="explore" data-v="fresh">Explore it yourself</button><button type="button" class="btn ghost dk" data-a="again">Take the tour again</button><a class="btn ghost dk" href="mailto:james@netolabs.co.uk?subject=Beaumont%20Drylining%20admin%20system" target="_blank" rel="noopener">Email James</a></div></div>
+<h3 class="bb">How it would happen</h3><ol class="fsteps"><li><b>Within a week or two</b><span>Quick wins: a shared order book with automatic order numbers, a delivery calendar for the office TV and sign-offs on the iPad.</span></li><li><b>January</b><span>Phase 1, the plot system, built and tested on Beaumont's live sites: ordering, deliveries, sign-offs, health and safety signatures and the lads' invoices.</span></li><li><b>February</b><span>Live for GDL Concepts.</span></li><li><b>Spring 2027</b><span>Phase 2: money and site overview, with Xero, applications, variations and rebates.</span></li><li><b>Later in 2027</b><span>Phase 3: the lads' app.</span></li></ol>
+<div class="cvb"><button type="button" class="btn p" data-a="explore" data-v="fresh">Explore it yourself</button><button type="button" class="btn ghost dk" data-a="again">Watch the tour again</button><a class="btn ghost dk" href="mailto:james@netolabs.co.uk?subject=Beaumont%20Drylining%20admin%20system" target="_blank" rel="noopener">Email James</a></div></div>
 <div class="cvr"><div class="hcard">${savingsHTML(true)}</div></div></div>
 <p class="cvf">A demo by <b>Neto Labs</b>. Admin times are our rough estimates, to check with Gemma.</p>`;c.hidden=false;c.scrollTop=0;}
 
